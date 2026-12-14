@@ -3,7 +3,7 @@
 Um testador de APIs simples, no estilo de um mini Postman, feito com **Node.js** e **Angular**.
 Além de enviar a requisição, você diz o que espera da resposta e o app mostra o que passou e o que falhou.
 
-![Tela do Mini API Tester com quatro asserções, três aprovadas e uma reprovada](docs/tela.jpg)
+![Tela do Mini API Tester com exemplos na lateral direita e um teste com uma asserção aprovada e uma reprovada](docs/tela.jpg)
 
 ## O que dá para fazer
 
@@ -12,6 +12,7 @@ Além de enviar a requisição, você diz o que espera da resposta e o app mostr
 - Criar asserções: status, tempo de resposta, campo JSON (existe / é igual a) e header
 - Salvar requisições junto com as asserções
 - Consultar o histórico das últimas 100 execuções
+- Testar na hora com os exemplos do painel à direita, que usam uma API de demonstração do próprio backend (`/api/demo`)
 
 ## Como rodar
 
@@ -22,7 +23,7 @@ npm run setup   # instala as dependências da raiz, do backend e do frontend
 npm run dev     # sobe os dois
 ```
 
-Abra <http://localhost:4200> e clique em **Carregar um exemplo**.
+Abra <http://localhost:4200> e escolha um dos **Exemplos para testar**.
 
 | Comando | O que faz |
 |---|---|
@@ -34,7 +35,7 @@ Abra <http://localhost:4200> e clique em **Carregar um exemplo**.
 ```
 backend/            API em Node.js + Express
   src/
-    routes/         uma rota por arquivo: execute, requests, history
+    routes/         uma rota por arquivo: execute, requests, history, demo
     services/       chamada HTTP e avaliação das asserções
     validation.ts   formato aceito na entrada (Zod)
     db.ts           banco SQLite

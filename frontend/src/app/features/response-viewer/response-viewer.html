@@ -4,7 +4,10 @@
   } @else if (store.result(); as result) {
     @if (result.assertions.length) {
       <div class="verdict" [class.all-passed]="passed() === result.assertions.length">
-        <h2>{{ passed() }} de {{ result.assertions.length }} asserções passaram</h2>
+        <h2>
+          {{ passed() }} de {{ result.assertions.length }}
+          {{ result.assertions.length === 1 ? "asserção passou" : "asserções passaram" }}
+        </h2>
 
         <div class="meter" aria-hidden="true">
           @for (assertion of result.assertions; track $index) {
