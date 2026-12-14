@@ -1,0 +1,84 @@
+@let value = store.formValue();
+@let urlInvalid = store.submitted() && form.controls.url.invalid;
+
+<form [formGroup]="form" (ngSubmit)="store.send()" novalidate>
+  <div class="name-row">
+    <input formControlName="name" aria-label="Nome da requisição" placeholder="Nome para salvar" />
+    <button type="button" (click)="store.save()">
+      {{ store.currentId() === null ? 'Salvar' : 'Salvar alterações' }}
+    </button>
+    <button type="button" (click)="store.startNew()">Nova</button>
+  </div>
+
+  <div class="request-line">
+    <select formControlName="method" aria-label="Método HTTP" [attr.data-method]="value.method">
+      @for (method of methods; track method) {
+        <option [value]="method">{{ method }}</option>
+      }
+    </select>
+    <input
+      formControlName="url"
+      type="url"
+      aria-label="URL"
+      placeholder="https://api.exemplo.com/usuarios"
+      autocomplete="off"
+      spellcheck="false"
+      [attr.aria-invalid]="urlInvalid"
+    />
+    <button class="send" type="submit" [disabled]="store.sending()">
+      {{ store.sending() ? 'Enviando…' : 'Enviar' }}
+    </button>
+  </div>
+
+  @if (urlInvalid) {
+    <p class="field-error">Informe uma URL completa, começando com http:// ou https://.</p>
+  }
+  @if (form.hasError('jsonBody')) {
+    <p class="field-error">O body não é um JSON válido. Corrija na aba Body.</p>
+  }
+  @if (store.error(); as error) {
+    <p class="field-error" role="alert">{{ error }}</p>
+  }
+  <p class="notice" role="status">{{ store.notice() }}</p>
+
+  <div class="tabs" role="group" aria-label="Partes da requisição">
+    <button type="button" [attr.aria-pressed]="tab() === 'assertions'" (click)="tab.set('assertions')">
+      Asserções ({{ value.assertions.length }})
+    </button>
+    <button type="button" [attr.aria-pressed]="tab() === 'headers'" (click)="tab.set('headers')">
+      Headers ({{ value.headers.length }})
+    </button>
+    <button type="button" [attr.aria-pressed]="tab() === 'body'" (click)="tab.set('body')">
+      Body
+    </button>
+  </div>
+
+  @switch (tab()) {
+    @case ('assertions') {
+      <app-assertions-editor />
+    }
+    @case ('headers') {
+      @for (header of form.controls.headers.controls; track header) {
+        <div class="row" [formGroup]="header">
+          <input formControlName="key" aria-label="Nome do header" placeholder="Authorization" />
+          <input formControlName="value" aria-label="Valor do header" placeholder="Bearer …" />
+          <button type="button" (click)="removeHeader($index)">Remover</button>
+        </div>
+      }
+      <button type="button" (click)="addHeader()">Adicionar header</button>
+    }
+    @case ('body') {
+      @if (value.method === 'GET') {
+        <p class="hint">Requisições GET não enviam body. Troque o método para usar este campo.</p>
+      } @else {
+        <textarea
+          formControlName="body"
+          rows="8"
+          aria-label="Body em JSON"
+          placeholder='{ "nome": "Ana" }'
+          spellcheck="false"
+        ></textarea>
+      }
+    }
+  }
+</form>

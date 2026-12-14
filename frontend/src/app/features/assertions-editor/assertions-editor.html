@@ -1,0 +1,36 @@
+<!-- Ler o valor faz a lista se atualizar quando outra requisição é aberta. -->
+@let value = store.formValue();
+
+@for (assertion of assertions.controls; track assertion) {
+  @let type = assertion.controls.type.value;
+
+  <div class="row" [formGroup]="assertion">
+    <select formControlName="type" aria-label="Tipo de asserção" (change)="clearValues($index)">
+      @for (option of types; track option.value) {
+        <option [value]="option.value">{{ option.label }}</option>
+      }
+    </select>
+
+    @if (type === 'jsonExists' || type === 'jsonEquals') {
+      <input formControlName="target" aria-label="Campo JSON" placeholder="user.id" />
+    }
+    @if (type === 'header') {
+      <input formControlName="target" aria-label="Nome do header" placeholder="content-type" />
+    }
+    @if (type !== 'jsonExists') {
+      <input formControlName="expected" aria-label="Valor esperado" placeholder="valor esperado" />
+    }
+
+    <button type="button" (click)="remove($index)">Remover</button>
+  </div>
+
+  @if (store.submitted() && assertion.errors; as errors) {
+    <p class="field-error">{{ errors['message'] }}</p>
+  }
+}
+
+@if (value.assertions.length === 0) {
+  <p class="hint">Sem asserções. Adicione uma para o teste dizer se a resposta passou.</p>
+}
+
+<button type="button" (click)="add()">Adicionar asserção</button>

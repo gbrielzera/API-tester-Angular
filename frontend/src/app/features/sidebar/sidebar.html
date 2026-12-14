@@ -1,0 +1,65 @@
+<nav aria-label="Requisições">
+  <div class="tabs" role="group">
+    <button type="button" [attr.aria-pressed]="tab() === 'saved'" (click)="tab.set('saved')">
+      Salvas
+    </button>
+    <button type="button" [attr.aria-pressed]="tab() === 'history'" (click)="tab.set('history')">
+      Histórico
+    </button>
+  </div>
+
+  @if (tab() === 'saved') {
+    <ul>
+      @for (request of store.saved(); track request.id) {
+        <li>
+          <button
+            type="button"
+            class="item"
+            [class.current]="request.id === store.currentId()"
+            (click)="store.open(request)"
+          >
+            <span class="method" [attr.data-method]="request.method">{{ request.method }}</span>
+            <span class="title">{{ request.name }}</span>
+          </button>
+          <button type="button" class="delete" (click)="remove(request.id)" (blur)="confirming.set(null)">
+            {{ confirming() === request.id ? 'Confirmar' : 'Excluir' }}
+          </button>
+        </li>
+      } @empty {
+        <li class="hint">Nada salvo ainda. Dê um nome à requisição e clique em Salvar.</li>
+      }
+    </ul>
+  } @else {
+    <ul>
+      @for (entry of store.history(); track entry.id) {
+        <li>
+          <button type="button" class="item" (click)="store.openFromHistory(entry)">
+            <span class="method" [attr.data-method]="entry.request.method">
+              {{ entry.request.method }}
+            </span>
+            <span class="title">{{ entry.request.url }}</span>
+            <span class="details">
+              <span [class.bad]="entry.status === null || entry.status >= 400">
+                {{ entry.status ?? 'sem resposta' }}
+              </span>
+              @if (entry.total) {
+                <span [class]="entry.passed === entry.total ? 'ok' : 'bad'">
+                  {{ entry.passed }}/{{ entry.total }} asserções
+                </span>
+              }
+              <time>{{ entry.createdAt | date: 'dd/MM HH:mm' }}</time>
+            </span>
+          </button>
+        </li>
+      } @empty {
+        <li class="hint">As requisições enviadas aparecem aqui.</li>
+      }
+    </ul>
+
+    @if (store.history().length) {
+      <button type="button" (click)="clearHistory()" (blur)="confirming.set(null)">
+        {{ confirming() === 'history' ? 'Confirmar limpeza' : 'Limpar histórico' }}
+      </button>
+    }
+  }
+</nav>

@@ -1,0 +1,80 @@
+<section aria-live="polite" aria-label="Resposta">
+  @if (store.sending()) {
+    <p class="hint">Aguardando a resposta…</p>
+  } @else if (store.result(); as result) {
+    @if (result.assertions.length) {
+      <div class="verdict" [class.all-passed]="passed() === result.assertions.length">
+        <h2>{{ passed() }} de {{ result.assertions.length }} asserções passaram</h2>
+
+        <div class="meter" aria-hidden="true">
+          @for (assertion of result.assertions; track $index) {
+            <span [class.passed]="assertion.passed"></span>
+          }
+        </div>
+
+        <ul>
+          @for (assertion of result.assertions; track $index) {
+            <li>
+              <strong [class]="assertion.passed ? 'ok' : 'bad'">
+                {{ assertion.passed ? 'Passou' : 'Falhou' }}
+              </strong>
+              <span>{{ describe(assertion) }}</span>
+              <code>obtido: {{ assertion.actual }}</code>
+            </li>
+          }
+        </ul>
+      </div>
+    }
+
+    @if (result.error) {
+      <p class="field-error">{{ result.error }}</p>
+    } @else {
+      <dl>
+        <div>
+          <dt>Status</dt>
+          <dd [class]="result.status! < 400 ? 'ok' : 'bad'">
+            {{ result.status }} {{ result.statusText }}
+          </dd>
+        </div>
+        <div>
+          <dt>Tempo</dt>
+          <dd>{{ result.timeMs }} ms</dd>
+        </div>
+        <div>
+          <dt>Tamanho</dt>
+          <dd>{{ size() }}</dd>
+        </div>
+      </dl>
+
+      <div class="tabs" role="group" aria-label="Partes da resposta">
+        <button type="button" [attr.aria-pressed]="tab() === 'body'" (click)="tab.set('body')">
+          Body
+        </button>
+        <button type="button" [attr.aria-pressed]="tab() === 'headers'" (click)="tab.set('headers')">
+          Headers ({{ result.headers.length }})
+        </button>
+      </div>
+
+      @if (tab() === 'body') {
+        @if (result.truncated) {
+          <p class="hint">Resposta grande: mostrando só os primeiros 2 MB.</p>
+        }
+        <pre tabindex="0">{{ body() || '(sem body)' }}</pre>
+      } @else {
+        <table>
+          <tbody>
+            @for (header of result.headers; track $index) {
+              <tr>
+                <th scope="row">{{ header.key }}</th>
+                <td>{{ header.value }}</td>
+              </tr>
+            }
+          </tbody>
+        </table>
+      }
+    }
+  } @else {
+    <p class="hint">Envie uma requisição para ver a resposta aqui.</p>
+    <button type="button" (click)="store.openExample()">Carregar um exemplo</button>
+  }
+</section>

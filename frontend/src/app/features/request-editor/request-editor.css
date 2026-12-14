@@ -1,0 +1,25 @@
+.name-row, .request-line { display: flex; gap: 8px; }
+.name-row input, .request-line input { flex: 1; }
+
+.request-line {
+  margin: 12px 0 8px;
+  padding: 8px;
+  border-radius: 6px;
+  background: var(--surface);
+}
+
+.send {
+  border-color: var(--accent);
+  background: var(--accent);
+  color: var(--paper);
+  font-weight: 600;
+}
+
+.notice { min-height: 1.5em; margin-bottom: 8px; color: var(--ok); }
+textarea { width: 100%; resize: vertical; }
+
+@media (max-width: 760px) {
+  .name-row, .request-line { flex-wrap: wrap; }
+  .name-row input, .request-line input { flex: 1 0 100%; }
+  .send { flex: 1; }
+}
