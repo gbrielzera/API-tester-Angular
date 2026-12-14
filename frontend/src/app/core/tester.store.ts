@@ -3,21 +3,11 @@ import { Injectable, inject, signal } from '@angular/core';
 import { toSignal } from '@angular/core/rxjs-interop';
 import { Subscription, map } from 'rxjs';
 import { ApiService } from './api.service';
+import { EXAMPLES, Example } from './examples';
 import { ExecutionResult, HistoryEntry, RequestDefinition, SavedRequest } from './models';
 import { createRequestForm, fillForm, toDefinition } from './request-form';
 
 const EMPTY: RequestDefinition = { method: 'GET', url: '', headers: [], body: '', assertions: [] };
-
-/** Demonstração que funciona sem internet: testa o próprio backend. */
-const EXAMPLE: RequestDefinition = {
-  ...EMPTY,
-  url: 'http://127.0.0.1:3000/api/history',
-  assertions: [
-    { type: 'status', target: '', expected: '200' },
-    { type: 'header', target: 'content-type', expected: 'json' },
-    { type: 'time', target: '', expected: '1000' },
-  ],
-};
 
 /** Estado da tela e as ações do usuário. */
 @Injectable({ providedIn: 'root' })
@@ -99,8 +89,8 @@ export class TesterStore {
     this.show(EMPTY);
   }
 
-  openExample() {
-    this.show(EXAMPLE, 'Exemplo');
+  openExample(example: Example = EXAMPLES[0]) {
+    this.show(example.request, example.title);
   }
 
   remove(id: number) {

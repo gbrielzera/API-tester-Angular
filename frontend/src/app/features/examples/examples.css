@@ -1,0 +1,21 @@
+:host { display: block; border-left: 1px solid var(--line); background: var(--surface); }
+aside { padding: 16px; }
+
+h2 { font-size: 15px; }
+p { margin: 4px 0 12px; font-size: 13px; color: var(--muted); }
+ul { display: grid; gap: 6px; }
+
+button {
+  display: grid;
+  width: 100%;
+  grid-template-columns: 52px minmax(0, 1fr);
+  align-items: baseline;
+  padding: 8px;
+  text-align: left;
+}
+.method { font-size: 12px; }
+.description { grid-column: 2; font-size: 13px; color: var(--muted); }
+
+@media (max-width: 1100px) {
+  :host { border-top: 1px solid var(--line); border-left: 0; }
+}

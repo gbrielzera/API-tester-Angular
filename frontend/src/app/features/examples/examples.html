@@ -1,0 +1,18 @@
+<aside aria-labelledby="examples-title">
+  <h2 id="examples-title">Exemplos para testar</h2>
+  <p>Escolha um e clique em Enviar. Os dados são fictícios e nada é gravado.</p>
+
+  <ul>
+    @for (example of examples; track example.title) {
+      <li>
+        <button type="button" (click)="store.openExample(example)">
+          <span class="method" [attr.data-method]="example.request.method">
+            {{ example.request.method }}
+          </span>
+          <strong>{{ example.title }}</strong>
+          <span class="description">{{ example.description }}</span>
+        </button>
+      </li>
+    }
+  </ul>
+</aside>
