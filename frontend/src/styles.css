@@ -1,0 +1,78 @@
+/* Estilos compartilhados. O que é específico fica no CSS de cada componente. */
+:root {
+  --ink: #17233b;
+  --muted: #56627a;
+  --paper: #fff;
+  --surface: #eef1f6;
+  --line: #cfd6e3;
+  --accent: #2445d6;
+  --ok: #0f7a52;
+  --warn: #8a5a00;
+  --bad: #c4283c;
+  --mono: 'IBM Plex Mono', ui-monospace, monospace;
+
+  color: var(--ink);
+  background: var(--paper);
+  font-family: 'IBM Plex Sans', system-ui, sans-serif;
+  font-size: 15px;
+  line-height: 1.5;
+}
+
+* { box-sizing: border-box; }
+body { margin: 0; }
+h1, h2, p, ul, dl, dd { margin: 0; padding: 0; }
+ul { list-style: none; }
+
+input, select, textarea, button { font: inherit; color: inherit; }
+input, select, textarea {
+  min-width: 0;
+  padding: 8px 10px;
+  border: 1px solid var(--line);
+  border-radius: 4px;
+  background: var(--paper);
+}
+input[type='url'], textarea, pre, code, table { font-family: var(--mono); font-size: 13px; }
+
+button {
+  padding: 8px 14px;
+  border: 1px solid var(--line);
+  border-radius: 4px;
+  background: var(--paper);
+  cursor: pointer;
+}
+button:hover:not(:disabled) { border-color: var(--ink); }
+button:disabled { cursor: progress; opacity: 0.6; }
+
+:focus-visible { outline: 3px solid var(--accent); outline-offset: 2px; }
+[aria-invalid='true'] { border-color: var(--bad); }
+
+.tabs { display: flex; gap: 4px; margin-bottom: 12px; border-bottom: 1px solid var(--line); }
+.tabs button {
+  border: 0;
+  border-bottom: 3px solid transparent;
+  border-radius: 0;
+  background: none;
+  color: var(--muted);
+}
+.tabs button[aria-pressed='true'] {
+  border-bottom-color: var(--accent);
+  color: var(--ink);
+  font-weight: 600;
+}
+
+.row { display: flex; gap: 8px; margin-bottom: 8px; }
+.row input { flex: 1; }
+.field-error { margin-bottom: 8px; color: var(--bad); }
+.hint { margin-bottom: 12px; color: var(--muted); }
+.ok { color: var(--ok); }
+.bad { color: var(--bad); }
+
+[data-method] { color: var(--accent); font-weight: 600; }
+[data-method='POST'] { color: var(--ok); }
+[data-method='PUT'], [data-method='PATCH'] { color: var(--warn); }
+[data-method='DELETE'] { color: var(--bad); }
+
+@media (max-width: 760px) {
+  .row { flex-wrap: wrap; }
+  .row input, .row select { flex: 1 0 100%; }
+}
