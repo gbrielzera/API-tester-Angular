@@ -121,6 +121,18 @@ describe('/api/requests', () => {
   });
 });
 
+describe('/api/demo', () => {
+  it('responde o que os exemplos da tela esperam', async () => {
+    assert.equal((await call('GET', '/api/demo/usuarios')).data[0].nome, 'Ana Souza');
+    assert.equal((await call('GET', '/api/demo/usuarios/999')).status, 404);
+    assert.equal((await call('POST', '/api/demo/usuarios', { nome: 'Davi' })).status, 201);
+    assert.equal((await call('POST', '/api/demo/usuarios', {})).status, 400);
+    assert.equal((await call('PUT', '/api/demo/usuarios/2', { nome: 'Bia' })).data.nome, 'Bia');
+    assert.equal((await call('DELETE', '/api/demo/usuarios/3')).status, 204);
+    assert.equal((await call('GET', '/api/demo/privado')).status, 401);
+  });
+});
+
 describe('proteção de host', () => {
   it('recusa Host que não seja local', async () => {
     const req = httpRequest(urlOf(api) + '/api/history', { headers: { host: 'exemplo.com' } });

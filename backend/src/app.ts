@@ -1,6 +1,7 @@
 import express, { type ErrorRequestHandler, type Express, type RequestHandler } from 'express';
 import type { DatabaseSync } from 'node:sqlite';
 import { ZodError } from 'zod';
+import { demoRouter } from './routes/demo.ts';
 import { executeRouter } from './routes/execute.ts';
 import { historyRouter } from './routes/history.ts';
 import { requestsRouter } from './routes/requests.ts';
@@ -35,6 +36,7 @@ export function createApp(db: DatabaseSync, options?: RunnerOptions): Express {
   app.use('/api/execute', executeRouter(db, options));
   app.use('/api/requests', requestsRouter(db));
   app.use('/api/history', historyRouter(db));
+  app.use('/api/demo', demoRouter());
   app.use(handleError);
 
   return app;
